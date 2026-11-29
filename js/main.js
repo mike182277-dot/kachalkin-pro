@@ -11,10 +11,10 @@
     } else q.classList.add('on');
   }
 
-  // отправка заявки: в Telegram через Google Apps Script, без своего сервера
+  // отправка заявки: в Telegram через общий воркер заявок (worker/leads-worker.js)
   function send(subject,fields){
     if(!CFG.formEndpoint) return Promise.reject(new Error('no endpoint'));
-    // без заголовка Content-Type: так браузер шлёт простой запрос, который принимает Apps Script
+    // без заголовка Content-Type: так браузер шлёт простой запрос без предварительной проверки
     return fetch(CFG.formEndpoint,{method:'POST',body:JSON.stringify({subject:subject,fields:fields,page:location.href})})
       .then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error(j.message||'fail')});
   }
