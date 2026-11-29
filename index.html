@@ -140,6 +140,7 @@
       <input type="text" placeholder="Имя" aria-label="Имя" id="mN">
       <input type="text" placeholder="Почта, Telegram или MAX" aria-label="Почта, Telegram или MAX" id="mC">
       <button class="btn" type="submit">Прислать</button>
+      <label class="agree"><input type="checkbox" id="mA"><span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank">политику обработки</a></span></label>
     </form>
     <div class="ok" id="mErr"></div>
     <div class="ok" id="mOk">Спасибо. Пришлю пример отчёта в течение рабочего дня. <span class="draft">нужен сам отчёт</span></div>
@@ -326,6 +327,8 @@
           <input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" id="fHp">
           <p class="err" id="fErr">Оставьте имя и любой контакт, чтобы я мог ответить.</p>
         </div>
+        <label class="agree"><input type="checkbox" id="fA"><span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank">политику обработки</a></span></label>
+        <p class="err" id="fAErr">Отметьте согласие, без него я не могу принять заявку.</p>
         <div><button class="btn light" type="submit">Обсудить задачу</button></div>
       </form>
       <div class="ok" id="fOk"></div>
@@ -343,7 +346,7 @@
   <div><div class="ml">Разделы</div><a href="#when">Ситуации</a><a href="#method">Подход</a><a href="#result">Что останется</a><a href="#how">Как проходит</a></div>
   <div><div class="ml">&nbsp;</div><a href="#cases">Кейсы</a><a href="#host">Ведущий</a><a href="#faq">Вопросы</a><a href="#form">Заявка</a></div>
   <div><div class="ml">Связаться</div><a href="#form">Оставить заявку</a><a href="https://t.me/KachalkinPRO" target="_blank" rel="noopener">Telegram @KachalkinPRO</a></div>
-</div><div class="w"><span class="big" aria-hidden="true">КАЧАЛКИН <i>PRO</i></span></div><div class="w"><span>КАЧАЛКИН PRO · стратегические сессии</span><span>Telegram @KachalkinPRO</span><span>Политика обработки персональных данных · © 2026</span></div></footer>
+</div><div class="w"><span class="big" aria-hidden="true">КАЧАЛКИН <i>PRO</i></span></div><div class="w"><span>КАЧАЛКИН PRO · стратегические сессии</span><span>Telegram @KachalkinPRO</span><span><a href="policy.html">Политика обработки персональных данных</a> · <a href="consent.html">Согласие на обработку</a> · © 2026</span></div></footer>
 </div>
 
 <script src="js/config.js"></script>

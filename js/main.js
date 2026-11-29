@@ -34,9 +34,11 @@
     e.preventDefault();
     var c=$('#mC').value.trim(),n=$('#mN').value.trim();
     if(!c){$('#mC').focus();return}
+    if(!$('#mA').checked){$('#mA').focus();$('#mA').parentNode.classList.add('need');return}
+    $('#mA').parentNode.classList.remove('need');
     var ok=$('#mOk'),thanks=ok.innerHTML,er=$('#mErr');er.classList.remove('show');
     busy(mForm,true);
-    send('Запрос примера отчёта с сайта',{'Имя':n||'не указано','Контакт':c}).then(function(){
+    send('Запрос примера отчёта с сайта',{'Имя':n||'не указано','Контакт':c,'Согласие':'да'}).then(function(){
       mForm.classList.remove('open');mBtn.style.display='none';ok.classList.add('show');
     }).catch(function(){
       busy(mForm,false);fail(er);
@@ -58,12 +60,14 @@
     var n=$('#fN').value.trim(),c=$('#fC').value.trim(),co=$('#fCo').value.trim();
     if(!n||!c){$('#fErr').classList.add('show');return}
     $('#fErr').classList.remove('show');
+    if(!$('#fA').checked){$('#fAErr').classList.add('show');$('#fA').focus();return}
+    $('#fAErr').classList.remove('show');
     var ok=$('#fOk');
     if($('#fHp').value){lead.style.display='none';ok.textContent='Спасибо.';ok.classList.add('show');return} // ловушка для ботов
     ok.classList.remove('show');busy(lead,true);
     send('Заявка с сайта: '+n+(co?', '+co:''),{
       'Имя':n,'Компания':co||'не указана','Контакт':c,
-      'Задача':pick.task||'не выбрана','Участников':pick.size||'не указано','Сроки':pick.when||'не указаны'
+      'Задача':pick.task||'не выбрана','Участников':pick.size||'не указано','Сроки':pick.when||'не указаны','Согласие':'да'
     }).then(function(){
       lead.style.display='none';
       ok.textContent='Спасибо, '+n+'. Заявка у меня, отвечу лично в течение рабочего дня.';
