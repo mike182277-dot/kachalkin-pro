@@ -285,8 +285,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .ok a{text-decoration:underline}
 
 .ok{margin-top:16px}
-.wide-photo{margin-top:64px}
-.wide-photo img{object-position:50% 30%}
-.sec:has(>.wide-photo){padding-bottom:0}
-.sec:has(>.wide-photo)+.sec{border-top:0}
-@media(min-width:900px){.wide-photo{margin-top:112px}}
+.punch-row{display:grid;gap:32px;margin-top:64px;align-items:center}
+.punch-row .punch{margin-top:0}
+.punch-row figure{margin:0;min-width:0}
+.punch-row img{width:100%;height:auto;display:block}
+@media(min-width:900px){.punch-row{grid-template-columns:1fr 1fr;gap:40px}.punch-row .punch{font-size:clamp(30px,3.7vw,60px)}}
