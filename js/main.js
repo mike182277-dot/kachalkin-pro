@@ -18,9 +18,11 @@
     return fetch(CFG.formEndpoint,{method:'POST',body:JSON.stringify({subject:subject,fields:fields,page:location.href})})
       .then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error(j.message||'fail')});
   }
-  // если заявка не ушла: просим повторить, личные контакты не показываем
+  // если заявка не ушла: предлагаем рабочий Telegram
   function fail(box){
-    box.textContent='Не получилось отправить заявку. Попробуйте, пожалуйста, ещё раз через минуту.';
+    box.textContent='Не получилось отправить заявку. Попробуйте ещё раз или ';
+    var a=document.createElement('a');a.href='https://t.me/'+(CFG.telegram||'KachalkinPRO');a.target='_blank';a.rel='noopener';a.textContent='напишите мне в Telegram';
+    box.appendChild(a);box.appendChild(document.createTextNode('.'));
     box.classList.add('show');
   }
   function busy(form,on){var b=form.querySelector('[type=submit]');if(b)b.disabled=on}
