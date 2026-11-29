@@ -63,7 +63,7 @@
     ok.classList.remove('show');busy(lead,true);
     send('Заявка с сайта: '+n+(co?', '+co:''),{
       'Имя':n,'Компания':co||'не указана','Контакт':c,
-      'Задача':pick.task||'не выбрана','Команда':pick.size||'не указана'
+      'Задача':pick.task||'не выбрана','Участников':pick.size||'не указано','Сроки':pick.when||'не указаны'
     }).then(function(){
       lead.style.display='none';
       ok.textContent='Спасибо, '+n+'. Заявка у меня, отвечу лично в течение рабочего дня.';
