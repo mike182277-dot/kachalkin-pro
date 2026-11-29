@@ -289,4 +289,4 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .punch-row .punch{margin-top:0}
 .punch-row figure{margin:0;min-width:0}
 .punch-row img{width:100%;height:auto;display:block}
-@media(min-width:900px){.punch-row{grid-template-columns:1fr 1fr;gap:40px}.punch-row .punch{font-size:clamp(30px,3.7vw,60px)}}
+@media(min-width:900px){.punch-row{grid-template-columns:7fr 5fr;gap:56px;margin-top:96px}.punch-row figure{order:-1;margin-left:calc(-1*var(--gl) - max(0px,(100vw - 1440px)/2))}.punch-row .punch{font-size:clamp(28px,3.1vw,50px);line-height:1.04}}
