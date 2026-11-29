@@ -95,7 +95,7 @@ section{scroll-margin-top:24px}
 
 /* бегущая строка */
 .mq{overflow:hidden;padding:44px 0 36px;white-space:nowrap}
-.mq-t{display:inline-flex;animation:mq 46s linear infinite}
+.mq-t{display:inline-flex;animation:mq 66s linear infinite}
 .mq-t span{font-size:clamp(64px,12vw,190px);letter-spacing:-.05em;line-height:1;color:var(--accent);padding-right:.28em}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mq-t{animation:none}}
