@@ -285,3 +285,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .ok a{text-decoration:underline}
 
 .ok{margin-top:16px}
+.hero-ph{display:none;margin:0}
+.hero-ph img{width:100%;height:auto;display:block}
+@media(min-width:900px){.hero-ph{display:block;max-width:520px;align-self:end}.hero-b{align-items:end}}
