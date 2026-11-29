@@ -285,3 +285,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .ok a{text-decoration:underline}
 
 .ok{margin-top:16px}
+.wide-photo{margin-top:64px}
+.wide-photo img{object-position:50% 30%}
+.sec:has(>.wide-photo){padding-bottom:0}
+.sec:has(>.wide-photo)+.sec{border-top:0}
+@media(min-width:900px){.wide-photo{margin-top:112px}}
