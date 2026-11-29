@@ -18,12 +18,9 @@
     return fetch(CFG.formEndpoint,{method:'POST',body:JSON.stringify({subject:subject,fields:fields,page:location.href})})
       .then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error(j.message||'fail')});
   }
-  // запасной путь: Telegram с готовым текстом
-  function tgLink(text){return 'https://t.me/'+(CFG.telegram||'KachalkinPRO')+'?text='+encodeURIComponent(text)}
-  function fail(box,text){
-    box.textContent='Не получилось отправить заявку. ';
-    var a=document.createElement('a');a.href=tgLink(text);a.target='_blank';a.rel='noopener';a.textContent='Напишите мне в Telegram, текст уже подставлен';
-    box.appendChild(a);box.appendChild(document.createTextNode('.'));
+  // если заявка не ушла: просим повторить, личные контакты не показываем
+  function fail(box){
+    box.textContent='Не получилось отправить заявку. Попробуйте, пожалуйста, ещё раз через минуту.';
     box.classList.add('show');
   }
   function busy(form,on){var b=form.querySelector('[type=submit]');if(b)b.disabled=on}
@@ -35,13 +32,12 @@
     e.preventDefault();
     var c=$('#mC').value.trim(),n=$('#mN').value.trim();
     if(!c){$('#mC').focus();return}
-    var ok=$('#mOk'),thanks=ok.innerHTML;
+    var ok=$('#mOk'),thanks=ok.innerHTML,er=$('#mErr');er.classList.remove('show');
     busy(mForm,true);
     send('Запрос примера отчёта с сайта',{'Имя':n||'не указано','Контакт':c}).then(function(){
       mForm.classList.remove('open');mBtn.style.display='none';ok.classList.add('show');
     }).catch(function(){
-      busy(mForm,false);mForm.classList.remove('open');mBtn.style.display='none';
-      fail(ok,'Здравствуйте! Пришлите, пожалуйста, пример отчёта по стратсессии.'+(n?' Меня зовут '+n+'.':''));
+      busy(mForm,false);fail(er);
     });
   });
 
@@ -62,7 +58,7 @@
     $('#fErr').classList.remove('show');
     var ok=$('#fOk');
     if($('#fHp').value){lead.style.display='none';ok.textContent='Спасибо.';ok.classList.add('show');return} // ловушка для ботов
-    busy(lead,true);
+    ok.classList.remove('show');busy(lead,true);
     send('Заявка с сайта: '+n+(co?', '+co:''),{
       'Имя':n,'Компания':co||'не указана','Контакт':c,
       'Задача':pick.task||'не выбрана','Команда':pick.size||'не указана'
@@ -72,7 +68,7 @@
       ok.classList.add('show');
     }).catch(function(){
       busy(lead,false);
-      fail(ok,'Здравствуйте! Меня зовут '+n+(co?', компания '+co:'')+'. Хочу обсудить стратсессию. Задача: '+(pick.task||'пока не определили')+'. Команда: '+(pick.size||'не указана')+'. Контакт: '+c+'.');
+      fail(ok);
     });
   });
 
