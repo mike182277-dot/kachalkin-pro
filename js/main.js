@@ -11,12 +11,11 @@
     } else q.classList.add('on');
   }
 
-  // отправка заявки: на почту через Web3Forms, без своего сервера
+  // отправка заявки: в Telegram через Google Apps Script, без своего сервера
   function send(subject,fields){
-    if(!CFG.formKey) return Promise.reject(new Error('no key'));
-    var data={access_key:CFG.formKey,subject:subject,from_name:'Сайт kachalkin.pro'};
-    for(var k in fields) data[k]=fields[k];
-    return fetch(CFG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    if(!CFG.formEndpoint) return Promise.reject(new Error('no endpoint'));
+    // без заголовка Content-Type: так браузер шлёт простой запрос, который принимает Apps Script
+    return fetch(CFG.formEndpoint,{method:'POST',body:JSON.stringify({subject:subject,fields:fields,page:location.href})})
       .then(function(r){return r.json()}).then(function(j){if(!j.success) throw new Error(j.message||'fail')});
   }
   // запасной путь: Telegram с готовым текстом
@@ -24,7 +23,7 @@
   function fail(box,text){
     box.textContent='Не получилось отправить заявку. ';
     var a=document.createElement('a');a.href=tgLink(text);a.target='_blank';a.rel='noopener';a.textContent='Напишите мне в Telegram, текст уже подставлен';
-    box.appendChild(a);box.appendChild(document.createTextNode('. Или на почту mk@kachalkin.pro.'));
+    box.appendChild(a);box.appendChild(document.createTextNode('.'));
     box.classList.add('show');
   }
   function busy(form,on){var b=form.querySelector('[type=submit]');if(b)b.disabled=on}
