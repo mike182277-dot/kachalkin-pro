@@ -300,3 +300,44 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .r23{display:grid;gap:28px;margin-top:56px}
 @media(min-width:900px){.r23{grid-template-columns:2fr 1fr;gap:40px;align-items:end}}
 .r23 .pull{margin:0}
+
+/* ===== Движение: проявление текста при прокрутке ===== */
+/* Скрытые состояния включаются только классом .anim, который ставит js/motion.js.
+   Без скриптов и при «уменьшении движения» в системе всё видно сразу. */
+.anim .wd{opacity:.13;transition:opacity .7s cubic-bezier(.2,.6,.2,1);transition-delay:calc(var(--i)*38ms)}
+.anim .in .wd{opacity:1}
+.anim .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1);transition-delay:calc(var(--d,0)*70ms)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .zm{overflow:hidden}
+.anim .zm img{transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.anim .zm.in img{transform:none}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+
+/* ===== Отклик на наведение ===== */
+.bar .hb{transition:background .2s,color .2s}
+.list li{transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.list .n{transition:background .25s,color .25s,border-color .25s}
+.two>div h3{transition:color .25s}
+.logos li{transition:background .3s}
+@media(hover:hover){
+  .bar .hb:hover{background:var(--accent);color:var(--bg)}
+  .list li:hover .n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .two>div:hover h3{color:var(--accent)}
+  .faq summary{transition:color .2s}.faq summary:hover{color:var(--accent)}
+}
+@media(hover:hover) and (min-width:900px){.list li:hover{padding-left:14px}}
+
+/* ===== Крупный финал перед подвалом ===== */
+.cts{padding:72px 0 72px}
+.mq-cta{display:block;text-decoration:none;padding:20px 0 28px}
+.cts .mq-cta .mq-t{animation-duration:26s}
+.cts .mq-cta .mq-t span{font-size:clamp(64px,13vw,210px);transition:color .25s}
+@media(hover:hover){.mq-cta:hover .mq-t span{color:var(--ink)}.mq-cta:hover .mq-t{animation-play-state:paused}}
+.fin{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:24px}
+.fin-tg{text-decoration:none;font-size:clamp(34px,5.2vw,84px);letter-spacing:-.05em;line-height:1;transition:color .25s}
+.fin-tg small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;line-height:1.3}
+@media(hover:hover){.fin-tg:hover{color:var(--accent)}}
+.fin-n{color:var(--mute);font-size:15px;max-width:28em}
+@media(min-width:900px){.fin{grid-template-columns:1fr 1fr;gap:40px;align-items:end}}
