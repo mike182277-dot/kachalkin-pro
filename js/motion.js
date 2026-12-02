@@ -24,7 +24,7 @@
   heads.forEach(words);
 
   // 2. Блоки: мягко поднимаются, соседи по очереди
-  var groups=['.hero .label','.hero-b>div','.photo-cap','.nums>div','.sec .label','.sec .lead','.list li','.cols3>div','.two>div','.grid6>div','.magnet','.case','.story','.empty','.host .txt','.faq details','.logos li','.reels','.pgrid figure','.film','.r23 .f23','.lead-sec .lead','.lead-sec .direct','.form>*','.fin>*','.quote cite','.count'];
+  var groups=['.hero .label','.hero-b>div','.photo-cap','.nums>div','.sec .label','.sec .lead','.list li','.cols3>div','.two>div','.grid6>div','.steps3>figure','.docs','.magnet','.case','.story','.empty','.host .txt','.faq details','.logos li','.reels','.pgrid figure','.film','.r23 .f23','.lead-sec .lead','.lead-sec .direct','.form>*','.fin>*','.quote cite','.count'];
   var blocks=[];
   document.querySelectorAll(groups.join(',')).forEach(function(el){ if(!el.closest('.menu')) blocks.push(el); });
   blocks.forEach(function(el){
