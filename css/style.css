@@ -362,9 +362,10 @@ html.lenis{scroll-behavior:auto}
 
 /* ===== Снимки досок: открываются крупно по нажатию ===== */
 .shot{aspect-ratio:3/2}
+button.shot,button.shot.sm{aspect-ratio:2000/1110}
 button.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;position:relative;font:inherit;color:inherit;border-radius:0}
 button.shot img{object-fit:cover;object-position:0 0;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
-button.shot.sm{aspect-ratio:16/9}
+
 .zt{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--bg);font-size:12px;letter-spacing:.04em;padding:6px 10px;line-height:1.2;transition:background .2s}
 .zt:after{content:" ↗"}
 @media(hover:hover){button.shot:hover img{transform:scale(1.04)}button.shot:hover .zt{background:var(--accent)}}
