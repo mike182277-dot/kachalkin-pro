@@ -372,6 +372,7 @@ button.shot img{object-fit:cover;object-position:0 0;transition:transform .6s cu
 .more3{display:grid;grid-template-columns:1fr;gap:20px 16px;margin-top:36px}
 .more3 figure{margin:0;min-width:0}
 .more3 figcaption{font-size:14px;padding-top:10px;color:var(--mute)}
+.more3 figcaption{font-size:15px;line-height:1.4}.more3 figcaption b{color:var(--ink);font-weight:600}
 @media(min-width:620px){.more3{grid-template-columns:repeat(3,1fr)}}
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(20,20,20,.94);color:var(--on-dark)}
 .lb::backdrop{background:rgba(20,20,20,.6)}
