@@ -19,9 +19,6 @@ h1,h2,h3,p{margin:0}
 section{scroll-margin-top:24px}
 
 /* служебная полоса */
-.note{background:var(--dark);color:var(--on-dark);font-size:13px;padding:8px 0}
-.note .w{display:flex;gap:8px 20px;flex-wrap:wrap}
-.note span{color:var(--mute-dark)}
 .draft{display:inline-block;vertical-align:middle;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed currentColor;padding:2px 7px;border-radius:2px;color:var(--accent);line-height:1.4;white-space:nowrap}
 
 /* шапка */
